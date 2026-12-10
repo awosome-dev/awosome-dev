@@ -1,17 +1,16 @@
-
-
 <h1 align="center">Abdulakeem Seun Agbaje</h1>
-<h3 align="center">Lead Software Engineer · Java · Python · TypeScript<br>Multi-tenant SaaS · Payments · Production AI</h3>
+<h3 align="center">Software Engineer · Founding Engineer at <a href="https://joinmdx.com">MDX</a><br>Python · TypeScript · Java · Payments · Learning platforms · Multi-tenant SaaS · Production AI</h3>
 
 <p align="center">
+  <a href="https://awosome-dev.vercel.app"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-awosome--dev.vercel.app-8C2F39?style=flat-square"></a>
   <a href="mailto:agbajeabdulakeemseun@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-agbajeabdulakeemseun%40gmail.com-0b6e4f?style=flat-square"></a>
   <a href="https://linkedin.com/in/agbaje-abdulakeem-seun"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-agbaje--abdulakeem--seun-0A66C2?style=flat-square"></a>
   <a href="https://x.com/awosome_dev"><img alt="X" src="https://img.shields.io/badge/X-@awosome__dev-111111?style=flat-square"></a>
-  <a href="https://acallence.com"><img alt="Acallence" src="https://img.shields.io/badge/Live%20product-acallence.com-0b6e4f?style=flat-square"></a>
 </p>
 
 <p align="center">
-  Hello, wherever you're reading this from. I build software that real organisations depend on, and I'm open to working with teams anywhere in the world.
+  I build and run production systems end to end, from the data model and the payments to the servers they run on.<br>
+  I'm the founding engineer at <a href="https://joinmdx.com">MDX</a>, which I built alone: a live awards, learning and community platform with 233 members across Africa and 9,600+ automated tests.
 </p>
 
 ---
@@ -20,153 +19,89 @@
 
 | | |
 |---|---|
-| **Role I'm looking for** | Lead / Senior Software Engineer, Backend Engineer (Java or Python), Full-Stack Engineer, AI Engineer |
+| **Roles** | Software Engineer, Backend Engineer (Python or Java), Full-Stack Engineer, founding or first engineer at a startup |
 | **Experience** | 5+ years building and running production systems end to end |
-| **Location** | Nigeria, UTC+1 (WAT). Full overlap with UK/Europe working hours; mornings with US Eastern |
-| **Work setup** | Remote (any time zone with overlap) or relocation |
-| **Languages I work in** | Java, Python, TypeScript/JavaScript, SQL. I pick up new stacks quickly |
-| **Contact** | agbajeabdulakeemseun@gmail.com · full CV and references on request |
+| **Location** | Nigeria, UTC+1 (WAT): full overlap with UK and Europe, mornings with US Eastern |
+| **Work setup** | Remote, or relocation |
+| **Languages** | Python, TypeScript/JavaScript, Java, SQL |
+| **CV and case studies** | [awosome-dev.vercel.app](https://awosome-dev.vercel.app) (CV as PDF on the home page) |
+| **Contact** | agbajeabdulakeemseun@gmail.com |
 
 ### Why teams hire me
-- **I ship whole products, not just tickets.** I led the engineering of Acallence, a live multi-tenant school platform with 45 domain modules. I also built MDX, an awards platform with about 4,700 automated tests and 91 written architecture decisions, alone in about four weeks.
-- **I make money and concurrency boring.** Payments are credited exactly once across Paystack and Flutterwave, with webhooks, row locks and a reconciliation sweep. Failures are loud, not silent.
-- **I test before I ship.** Acallence has about 2,000 backend tests, 116 frontend test files and CI on every service.
+- **I ship whole products, alone if I have to.** As MDX's founding engineer I took it from an empty repository to production in about four weeks and keep extending it: awards, a learning platform, events, a store and four payment providers, with 9,600+ automated tests and 129 written architecture decisions. I also designed and built Acallence, a live multi-tenant school platform with 45 domain modules.
+- **I make money and concurrency boring.** Nothing is credited until the provider confirms it on the server, every race is closed by a lock and a database constraint, and failures are loud, not silent.
+- **I test the paths that fail.** Concurrency tests against real PostgreSQL, the suite run with Redis switched off, golden files for scoring, and end-to-end journeys in Playwright.
 - **I already run AI in production,** carefully: RAG assistants, text-to-SQL limited to safe queries, model fallbacks, and personal data removed before any model call.
 
 ---
 
 ## Featured work
 
-### MDX: awards and community platform for African technical creatives · [joinmdx.com](https://joinmdx.com)
-**Client project for Motion Design Xperience (MDX) · sole engineer · Oct 2026 – present · launching now**
-`Python 3.13` `Django 5.2` `DRF` `PostgreSQL 17` `Valkey/Redis` `Celery` `Next.js 16` `React 19` `TypeScript (strict)` `SSE` `Docker` `Caddy` `GitHub Actions`
+### MDX: awards, learning and community for Africa's technical creatives · [joinmdx.com](https://joinmdx.com)
+**Founding Engineer · Oct 2026 – present · live since November 2026**<br>
+[Case study](https://awosome-dev.vercel.app/works/mdx)
 
-**What it is.** A platform where motion designers, animators, 3D/VFX artists and creative technologists across Africa compete in weekly, monthly and yearly awards. It includes:
-- jury and member voting, and a live leaderboard;
-- profiles and projects, a journal, events with limited seats, and a curated roster;
-- token purchases through Paystack, Flutterwave and MTN MoMo.
+`Python 3.13` `Django 5.2` `DRF` `PostgreSQL 17` `Redis/Valkey` `Celery` `Next.js 16` `React 19` `TypeScript (strict)` `SSE` `Docker Compose` `Caddy` `Cloudflare` `GitHub Actions` `Playwright`
 
-**Scale of the build.** I designed, built, tested and shipped it alone in about four weeks:
-- 319 commits, 20 Django apps and 105 migrations;
-- **about 4,700 automated tests**: 3,303 backend, about 1,380 frontend and 22 end-to-end;
-- 91 written architecture decision records;
-- 17 CI jobs.
+**What it is.** Motion designers, animators, 3D and VFX artists and creative technologists across Africa enter weekly, monthly and yearly awards judged by a jury and the community, learn in the MDX Lab, book events and build a profile of their work. By 10 December 2026 it had **233 members and 173 projects from 24 cities across Africa**.
 
-**Problems I solved:**
-- **The last-slot race.** Two people grabbing the final award-entry slot can never both get it. A row lock, a database CHECK constraint and the database clock inside the transaction handle it, and barrier tests against real PostgreSQL prove it.
-- **Fair scoring with few votes.** I built a pure-Python Bayesian shrinkage formula with exact arithmetic (Fraction/Decimal).
-  - The scoring config is frozen when voting opens, and its hash is re-checked before results are finalised.
-  - Golden-file tests cover it, and the formula is kept free of any framework code.
-- **Correct even when Redis is down.** Sessions and lockouts live in PostgreSQL, and cache errors count as misses. A dedicated CI job runs the suite with Redis switched off. When the throttle store is down, sensitive lookups fail closed (503) instead of open, which closes an email-enumeration hole.
-- **A live leaderboard that respects privacy.** Server-Sent Events with coalescing, `Last-Event-ID` resume and a snapshot fallback. Tests guarantee that only rank and score are public while voting is open.
-- **Money moved exactly once:**
-  - payments are verified with the provider before any state change;
-  - webhooks go through a single inbox (the only CSRF-exempt view, enforced by a custom Semgrep rule);
-  - result corrections can't pay a winner twice.
-- **Concurrency bugs found and fixed:** a deadlock between two code paths that took locks in opposite order, and a concurrent index build that could leave an invalid index and break every later migration.
-- **A hardened deploy pipeline:**
-  - each image is built once, and the same digest is promoted to production after approval;
-  - a guard refuses release bundles containing symlinks and only accepts the stack's exact mount sources;
-  - when a Docker Compose update silently dropped `env_file`, the guard was changed to fail closed.
+**Scale of the build**, all mine:
+- 20 Django apps in a modular monolith, 157 migrations, 830 commits on `main`;
+- **9,600+ automated tests**: 7,642 backend, about 1,990 frontend and 29 end-to-end journeys;
+- 129 architecture decision records, each with its alternatives and trade-offs.
 
-**Engineering principles I followed, and enforced in code:**
-- **A modular monolith with enforced boundaries.** 33 import-linter contracts. Apps talk only through services and selectors, and pure domain modules (scoring, state machines, money) contain no Django.
-- **Decisions written down:** 91 ADRs, including a list of what I deliberately chose *not* to use (Kubernetes, Kafka, Elasticsearch…), each with the condition that would make me revisit it.
-- **Types and linting:** mypy `strict`, TypeScript `strict`, ruff with security rules, and naive datetimes banned.
-- **Testing beyond the happy path:**
-  - property-based tests (Hypothesis);
-  - concurrency tests against real PostgreSQL;
-  - fault-injection tests with Redis down;
-  - pinned query counts against N+1 regressions;
-  - accessibility checks (axe, WCAG AA, reduced motion).
-- **Security by default:**
-  - scanning in CI: gitleaks, Semgrep (with custom rules), Bandit, pip-audit and pnpm audit;
-  - per-request CSP nonces on credential pages, Argon2 password hashing, MFA, and a STRIDE threat model per flow.
-- **Contracts and budgets in CI:** the OpenAPI schema and generated TypeScript client must match (drift fails the build), and each route has a JavaScript size budget that fails the build when exceeded.
-- **Data integrity:**
-  - append-only audit and ledger tables, enforced by database triggers;
-  - a transactional outbox, so background jobs are never lost or sent twice;
-  - UUIDv7 public IDs.
-- **Operations:**
-  - encrypted, streamed PostgreSQL backups with monitoring check-ins and a written restore-drill runbook;
-  - structured JSON logs with request IDs, and Sentry;
-  - deploy freeze windows enforced in code.
-- **Privacy:** NDPA/GDPR-aligned. A tested inventory of personal data, data export and account deactivation, and age declarations where required.
+**What I built and the problems it solved:**
+- **Awards people trust.** A pure-Python scoring engine with Bayesian shrinkage in exact arithmetic (`Fraction`/`Decimal`), deterministic tie-breaks, and the configuration frozen and hashed when voting opens, then re-checked at finalize. Votes are final once cast; a category runs only with its jury seated, and an entry the jury couldn't judge is refunded in the same transaction that publishes the results.
+- **The last-slot race.** Two people taking the final entry slot can never both get it: a row lock, a CHECK-bounded counter and the database clock inside the transaction, proven by barrier tests against PostgreSQL. Locks are taken in one documented order, so token transfers between two members can't deadlock.
+- **Money moved exactly once.** Paystack, Flutterwave, MTN MoMo and Bachs sit behind one provider interface for token packs, paid event seats, courses and store orders. A payment moves only after a server-side verify whose reference, amount and currency match; webhooks land in one inbox that ignores replays (the codebase's only CSRF-exempt view, enforced by a custom Semgrep rule); the token ledger is append-only and reconciled daily.
+- **The MDX Lab, a learning platform.** Courses grouped into Specializations and Professional Certificates; published versions frozen as copy-on-write lesson revisions guarded by PostgreSQL triggers; DRM video on Bunny Stream with playback signed per request and uploads straight from the browser; quizzes graded by a pure module; a mentor queue claimed with `SKIP LOCKED` and a lease; verifiable certificates rendered as PDFs on the server.
+- **A store and paid events.** Variants, limited stock under row locks, delivery zones with a fee per currency, digital downloads on expiring links; event seats capped by a CHECK constraint.
+- **A live leaderboard that respects privacy.** Server-Sent Events from a separate ASGI service, Redis pub/sub with a PostgreSQL snapshot fallback; tests guarantee only rank and score are public while voting is open.
+- **Correct even when Redis is down.** Sessions, lockouts and side effects live in PostgreSQL through a transactional outbox; cache errors count as misses, and a CI job runs the suite with Redis off.
+- **Calm releases.** Each image is built once and the same digest promoted to production; deploys pause around vote closes; encrypted daily backups to Cloudflare R2 with a written restore drill; Sentry with cron check-ins.
+
+**Principles enforced in code:** 39 import-linter contracts (apps talk only through services and selectors; pure domain modules hold no Django), an OpenAPI schema and generated TypeScript client that CI keeps in step, a JavaScript budget per route, mypy and TypeScript `strict`, a nonce-based CSP, staff MFA on a separate admin host, uploads re-encoded with location data stripped, and a tested inventory of personal data with export and deactivation.
 
 ### Acallence: multi-tenant school management and learning platform · [acallence.com](https://acallence.com)
-**Lead Software Engineer, Keematics Technologies Ltd · Sep 2025 – present**
+**Software Engineer, Keematics Technologies Ltd · Sep 2025 – present**<br>
 `Java 21` `Spring Boot 3.4` `PostgreSQL` `Redis` `React 19` `TypeScript` `FastAPI` `Docker` `GitHub Actions`
 
-- **Scope:** 45 domain modules covering admissions, fees, results, attendance, computer-based exams and parent communication. The frontend is an installable PWA.
-- **Payments:** settlement across Paystack and Flutterwave that credits each payment exactly once.
-  - HMAC-verified webhooks, and a row lock on the gateway reference.
-  - The amount is checked on all three entry paths.
-  - A refused payment writes a ledger row and notifies people instead of failing silently.
-- **Tenant isolation:** each school's data is isolated from request to cache key. A build-time architecture test fails any new unscoped query.
-- **AI service (FastAPI):** report-card comments, exam questions and finance insights.
-  - Signed calls with replay protection, and per-school rate limits.
-  - Gemini with an OpenAI fallback.
-  - Student names are replaced by codes before any model call.
-- **Reliability:** I found and fixed silent failures:
-  - stalled Redis consumers that reported healthy;
-  - duplicate parent emails on retry;
-  - a time-zone bug that would have opened a 9 a.m. class at 10.
+- **Scope:** 45 domain modules covering admissions, fees, results, attendance, computer-based exams and parent communication; the frontend is an installable PWA.
+- **Payments:** Paystack and Flutterwave settlement that credits each payment exactly once across a webhook, a checkout return and a reconciliation sweep, under a row lock on the gateway reference.
+- **Tenant isolation:** each school's data is isolated from the request to the cache key, and a build-time architecture test fails any new unscoped query.
+- **AI service (FastAPI):** report-card comments, exam questions and finance insights, with signed calls, per-school rate limits, Gemini with an OpenAI fallback, and student names replaced by codes before any model call.
+- **Reliability:** about 2,000 backend tests; silent failures found and fixed, such as Redis stream consumers that stopped after one error while reporting healthy.
 
 ### Nexam: offline exam app for school computer labs
 `Tauri` `React` `Fastify` `SQLite`
-- **Measured:** 150 students sat one paper in one room with zero failures, and all 150 papers were marked.
-- **Security:** encrypted question bank (AES-256-GCM), signed licences (Ed25519) and encrypted off-site backups.
-- **Tests:** 306 server and 27 frontend tests.
+- Measured: 150 students sat one paper in one room with zero failures, and all 150 papers were marked.
+- Encrypted question bank (AES-256-GCM), signed licences (Ed25519) and encrypted off-site backups; 306 server and 27 frontend tests.
 
 ### RAYIYS Services & Lifestyle · [rayiys.ng](https://rayiys.ng)
 `Django 5.2` `Celery` `PostgreSQL` `Redis` `Paystack` `Gemini` `ChromaDB` `scikit-learn`
-- A subscription laundry platform with pickup and delivery, a shop and referrals.
-- Credits can't be granted twice, even when a webhook and a customer's return arrive together.
-- **AI in production:**
-  - a RAG customer assistant;
-  - a text-to-SQL admin assistant restricted to SELECT queries on approved tables;
-  - demand and churn models retrained weekly.
+- A subscription laundry platform where credits can't be granted twice, even when a webhook and a customer's return arrive together.
+- AI in production: a RAG customer assistant, a text-to-SQL admin assistant restricted to SELECT queries on approved tables, and demand and churn models retrained weekly.
 
-### White-label school website platform
-`Next.js 16` `Payload CMS 3` `Vercel` `PostgreSQL`
-- A website platform for schools.
-- **Fix:** parallel build workers were racing to run database migrations and breaking deploys. Fixed with a single migration step and a Postgres advisory lock.
+### More
+- **White-label school website platform** (`Next.js 16` `Payload CMS 3`): fixed deploys broken by parallel build workers racing to migrate, with one migration step and a Postgres advisory lock.
+- **Al-Hijrah College portal** (`Django 5.1` `PostgreSQL`): the college's production portal, with report cards, transcripts and fee management; 626 of its commits are mine, and I still maintain it.
+- **AWO Muslim Community platform** · [audawo.org](https://audawo.org) (`Django 5.2` `Celery` `Paystack`): membership, contributions, fundraising and reminders.
 
-### Al-Hijrah College portal
-**System Developer · Nov 2023 – present**
-`Django 5.1` `PostgreSQL` `ReportLab` `APScheduler`
-- The college's production portal, with role-based access for staff, students and parents (639 commits since March 2024).
-- PDF report cards and transcripts, and fee management with a configurable debtor gate.
-- Scheduled parent reports.
-
-### AWO Muslim Community platform · [audawo.org](https://audawo.org)
-`Django 5.2` `Celery` `Redis` `PostgreSQL` `Paystack` `Termii`
-- Membership and finances for a community: contribution groups, payments, fundraising campaigns and events.
-- SMS, WhatsApp and email reminders, plus PDF and Excel reports.
-
-### LaundryPro *(in development, 2026)*
-`Django` `Next.js` `FastAPI` `Gemini` `Stripe` `Paystack` `Docker`
-- Multi-tenant laundry SaaS with custom domains, wallets with a ledger, prorated upgrades and tenant payouts.
-- An AI service for garment classification and quality inspection.
-
-
+All ten projects, with what each had to get right: [awosome-dev.vercel.app/works](https://awosome-dev.vercel.app/works).
 
 ---
 
 ## What I bring to your team
 
-These are habits I've used on every project above, and I can bring them to any team, whatever the language or domain.
-
 | What you get | How I do it |
 |---|---|
-| **Correctness under concurrency** | I find the race before users do: row locks plus database constraints, idempotency keys, exactly-once payment settlement, and barrier tests that prove it against a real database. |
-| **Architecture that stays clean as it grows** | Modular monoliths with boundaries enforced by tooling (import-linter, architecture tests), pure domain logic kept free of frameworks, and decisions recorded as ADRs so new teammates know *why*. |
-| **Tests that catch real failures** | Unit, integration, property-based, concurrency, fault-injection (dependency down), contract and end-to-end tests. Coverage is reported, but I judge tests by the failures they catch, not by a percentage. |
-| **Security and privacy from day one** | Threat modelling (STRIDE), secret and dependency scanning in CI, strict CSP, MFA, personal data minimised (and removed before any AI model call), and NDPA/GDPR-aligned export and deletion. |
-| **Calm, repeatable releases** | Build once and promote the same artifact, forward-only migrations, guarded deploy scripts, encrypted backups with restore runbooks, structured logs and alerting. |
-| **Pragmatic choices** | The simplest stack that's correct: PostgreSQL as the source of truth, Redis only where it isn't needed for correctness, with no Kubernetes or Kafka until there's a written reason. |
-| **AI features that are safe in production** | Model fallbacks, rate limits, signed service calls, text-to-SQL restricted to safe queries, and private data replaced by codes before a model sees it. |
-| **Clear communication** | Written decisions, runbooks and pull-request descriptions; async-friendly from UTC+1 with overlap across Europe, Africa and US mornings. |
+| **Correctness under concurrency** | Row locks plus database constraints, idempotency keys, exactly-once payment settlement, and barrier tests that prove it against a real database. |
+| **Architecture that stays clean as it grows** | Modular monoliths with boundaries enforced by tooling, pure domain logic free of frameworks, and decisions recorded as ADRs so new teammates know *why*. |
+| **Tests that catch real failures** | Unit, integration, property-based, concurrency, fault-injection, contract and end-to-end tests, judged by the failures they catch. |
+| **Security and privacy from day one** | Threat models per flow, secret and dependency scanning in CI, strict CSP, MFA, and personal data minimised, exportable and kept away from AI models. |
+| **Calm, repeatable releases** | Build once and promote the same artifact, forward-only migrations, encrypted backups with restore runbooks, structured logs and alerting. |
+| **Pragmatic choices** | PostgreSQL as the source of truth and Redis only where correctness doesn't need it; no Kubernetes or Kafka until there's a written reason. |
+| **Clear communication** | Written decisions, runbooks and pull-request descriptions; async-friendly from UTC+1. |
 
 ---
 
@@ -174,24 +109,15 @@ These are habits I've used on every project above, and I can bring them to any t
 
 | Area | Tools |
 |---|---|
-| **Languages** | Java, Python, TypeScript, JavaScript, SQL |
+| **Languages** | Python, TypeScript, JavaScript, Java, SQL |
+| **Python** | Django, Django REST Framework, FastAPI, Pydantic, Celery, django-allauth, pytest, Hypothesis |
 | **Java** | Spring Boot, Spring Security, Spring Data JPA, Hibernate, Flyway, JUnit 5, Mockito |
-| **Python** | Django, Django REST Framework, FastAPI, Pydantic, Celery, django-allauth, pytest |
-| **Frontend** | React, Next.js, TanStack Query, Zustand, Tailwind CSS, Vite, PWA, HTMX, Alpine.js, Vitest, Playwright |
-| **Data** | PostgreSQL, Redis, SQLite, MySQL, ChromaDB |
-| **AI/ML** | LLM APIs (Gemini, OpenAI), RAG, vector databases, text-to-SQL, scikit-learn, predictive analytics, NLP, Gemini Vision |
-| **Infrastructure** | Docker, Docker Compose, Linux, systemd, GitHub Actions, GHCR, Caddy, Nginx, Gunicorn, uvicorn, Cloudflare, DigitalOcean (production), Vercel, Render, AWS & IBM Cloud (hands-on) |
-| **Quality & security tooling** | mypy (strict), ruff, import-linter, Hypothesis, pytest, JUnit 5, Vitest, Playwright, axe-core, Semgrep, gitleaks, Bandit, pip-audit, Sentry, structlog |
-| **Realtime & async** | Server-Sent Events, Redis pub/sub, Celery & Celery Beat, transactional outbox |
-| **Payments** | Paystack, Flutterwave, Stripe, webhooks, Termii |
-| **Practices** | Multi-tenant SaaS, idempotency and concurrency control, REST API design, automated testing, CI/CD, code review |
-
----
-
-## What I'm learning now
-Deepening AI and ML engineering in public: LLM evaluation, agents, production AI and model serving, plus the maths and ML fundamentals underneath. I share what I build on [X](https://x.com/awosome_dev) and [LinkedIn](https://linkedin.com/in/agbaje-abdulakeem-seun).
-
-
+| **Frontend** | React, Next.js, TanStack Query, Zustand, Tailwind CSS, Vite, PWA, HTMX, Vitest, Playwright |
+| **Data and real-time** | PostgreSQL, Redis (cache, pub/sub, streams), SQLite, MySQL, ChromaDB, Server-Sent Events, transactional outbox |
+| **AI/ML** | Gemini, OpenAI, RAG, vector search, text-to-SQL, scikit-learn, Gemini Vision |
+| **Infrastructure and media** | Docker and Docker Compose, Linux servers (DigitalOcean, Hostinger) in production, systemd, GitHub Actions, Caddy, Nginx, Cloudflare (R2, Turnstile), Vercel, Sentry, Bunny Stream, ffmpeg. AWS and IBM Cloud through coursework. |
+| **Quality and security tooling** | mypy (strict), ruff, import-linter, Semgrep, gitleaks, Bandit, pip-audit, axe-core, structlog |
+| **Payments** | Paystack, Flutterwave, MTN MoMo, Bachs, Stripe, webhooks, Termii |
 
 ---
 
@@ -199,26 +125,19 @@ Deepening AI and ML engineering in public: LLM evaluation, agents, production AI
 
 | Role | Organisation | Dates |
 |---|---|---|
-| Lead Software Engineer | Keematics Technologies Ltd · remote | Sep 2025 – present |
-| System Developer | Al-Hijrah College · Ogun State, hybrid (NYSC year Nov 2023 – Oct 2024) | Nov 2023 – present |
+| Founding Engineer | MDX (Motion Design Xperience) · remote · [joinmdx.com](https://joinmdx.com) | Oct 2026 – present |
+| Software Engineer | Keematics Technologies Ltd · remote | Sep 2025 – present |
+| System Developer | Al-Hijrah College · Ogun State, hybrid (NYSC year Nov 2023 – Oct 2024); I still maintain its portal | Nov 2023 – Sep 2025 |
 | Software Developer | Awo Tech Hub · Ekiti State | Jan 2023 – Nov 2023 |
 | Frontend Developer (Internship) | Taoglobal Technologies Ltd · remote | Apr 2021 – Dec 2022 |
 
-**Education:** B.Sc. Water Resources Management and Agrometeorology, Federal University Oye-Ekiti (2016 – 2023)
+**Education:** B.Sc. Water Resources Management and Agrometeorology, Federal University Oye-Ekiti (2016 – 2023).
 
-**Certifications:**
-- IBM AI Developer Professional Certificate
-- AWS Cloud Solutions Architect
-- IBM Full Stack Software Developer
-- IBM DevOps, Cloud and Agile Foundations
-- Meta Front-End Developer
-- Meta Database Engineer
-
-All six are from Coursera. Also: Google Africa Developer Scholarship (GADS) and the Andela React Learning Program.
+**Certifications** (Coursera professional certificates): IBM AI Developer, AWS Cloud Solutions Architect, IBM Full Stack Software Developer, IBM DevOps, Cloud and Agile Foundations, Meta Front-End Developer, Meta Database Engineer. Also the Google Africa Developer Scholarship (GADS) and the Andela React Learning Program.
 
 ---
 
 <p align="center">
   <b>Hiring, building something, or want to collaborate?</b><br>
-  Email <a href="mailto:agbajeabdulakeemseun@gmail.com">agbajeabdulakeemseun@gmail.com</a> or message me on <a href="https://linkedin.com/in/agbaje-abdulakeem-seun">LinkedIn</a>.
+  Email <a href="mailto:agbajeabdulakeemseun@gmail.com">agbajeabdulakeemseun@gmail.com</a>, message me on <a href="https://linkedin.com/in/agbaje-abdulakeem-seun">LinkedIn</a>, or read the case studies at <a href="https://awosome-dev.vercel.app">awosome-dev.vercel.app</a>.
 </p>
